@@ -1,0 +1,13 @@
+{
+  "repository": "Conexus Core",
+  "revision": "9cd8c6934b4fac54cc513cba4f6e7960b57688c3",
+  "packages": [
+    "apps/local-host",
+    "packages/node-host-runtime",
+    "packages/runtime-core",
+    "packages/runtime-protocol"
+  ],
+  "host": "apps/local-host/src",
+  "layoutVersion": 2,
+  "licenseStatus": "pending-owner-selection"
+}

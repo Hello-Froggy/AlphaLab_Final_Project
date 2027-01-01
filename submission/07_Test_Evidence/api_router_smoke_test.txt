@@ -1,0 +1,3 @@
+ISOLATED FASTAPI ROUTER SMOKE TEST: PASS
+Checks: valid request, deterministic response, seven stress cases, invalid hedge ratio returns HTTP 422.
+Note: tested router in a minimal FastAPI app; full AlphaLab application integration still requires repository dependencies.

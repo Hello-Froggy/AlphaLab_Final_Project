@@ -1,0 +1,10 @@
+CORE NUMERICAL SMOKE TEST: PASS
+Checks: fixed-seed reproducibility; integer contract sizing; baseline CVaR reduction; independent-seed holdout CVaR reduction; independent SciPy BSM formula comparison.
+BSM independent check: 4.5696828215 vs 4.5696828215
+Baseline BSM put premium/share: 4.311974
+Baseline contracts: 50
+Baseline premium: 21559.87
+Baseline unhedged CVaR95: 37.805565%
+Baseline hedged CVaR95: 26.059847%
+Holdout unhedged CVaR95: 37.523920%
+Holdout hedged CVaR95: 25.919025%

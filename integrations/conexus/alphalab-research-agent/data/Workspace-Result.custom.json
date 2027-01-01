@@ -1,0 +1,9 @@
+{
+  "customType": "alphalab_workspace_result",
+  "content": "Descriptor for the AlphaLab report Document created or updated by the current run, with optional interactive attachments.",
+  "data": {
+    "version": 1,
+    "requestId": "",
+    "kind": "none"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "model": "Black-Scholes-Merton put premium + seeded GBM terminal simulation",
+  "assumptions": {
+    "spot": 100.0,
+    "strike": 90.0,
+    "maturity_years": 1.0,
+    "risk_free_rate": 0.03,
+    "dividend_yield": 0.0,
+    "volatility": 0.25,
+    "expected_return": 0.07,
+    "portfolio_value": 1000000.0,
+    "hedge_ratio": 0.5,
+    "contract_multiplier": 100,
+    "trading_cost_bps": 5.0,
+    "paths": 50000,
+    "seed": 20270101
+  },
+  "option": {
+    "kind": "European put",
+    "premium_per_share": 4.311973800569234,
+    "shares_exposed": 10000.0,
+    "hedged_shares": 5000,
+    "contracts": 50,
+    "actual_hedge_ratio": 0.5,
+    "premium_total": 21559.86900284617,
+    "transaction_cost": 10.779934501423085,
+    "total_hedge_cost": 21570.648937347596,
+    "premium_pct_portfolio": 0.02155986900284617
+  },
+  "comparison": {
+    "unhedged": {
+      "mean_return": 0.07199125331897852,
+      "volatility": 0.27298225474878834,
+      "var_95_loss": 0.31247229614480937,
+      "cvar_95_loss": 0.3780556484821473,
+      "probability_of_loss": 0.43986,
+      "worst_return": -0.634142147830781,
+      "best_return": 2.1427141482540866
+    },
+    "hedged": {
+      "mean_return": 0.06807692862925022,
+      "volatility": 0.25109009262630416,
+      "var_95_loss": 0.22780679700975234,
+      "cvar_95_loss": 0.2605984731784212,
+      "probability_of_loss": 0.4724,
+      "worst_return": -0.3886417228527381,
+      "best_return": 2.121143499316739
+    },
+    "cvar_improvement": 0.11745717530372607,
+    "var_improvement": 0.08466549913505703,
+    "mean_return_drag": 0.003914324689728299
+  },
+  "stress_scenarios": [
+    {
+      "underlying_shock": -0.3,
+      "unhedged_return": -0.30000000000000004,
+      "hedged_return": -0.22157064893734757
+    },
+    {
+      "underlying_shock": -0.2,
+      "unhedged_return": -0.19999999999999996,
+      "hedged_return": -0.17157064893734753
+    },
+    {
+      "underlying_shock": -0.1,
+      "unhedged_return": -0.09999999999999998,
+      "hedged_return": -0.12157064893734759
+    },
+    {
+      "underlying_shock": 0.0,
+      "unhedged_return": 0.0,
+      "hedged_return": -0.021570648937347614
+    },
+    {
+      "underlying_shock": 0.1,
+      "unhedged_return": 0.10000000000000031,
+      "hedged_return": 0.07842935106265259
+    },
+    {
+      "underlying_shock": 0.2,
+      "unhedged_return": 0.19999999999999996,
+      "hedged_return": 0.17842935106265245
+    },
+    {
+      "underlying_shock": 0.3,
+      "unhedged_return": 0.30000000000000004,
+      "hedged_return": 0.2784293510626523
+    }
+  ],
+  "volatility_sensitivity": [
+    {
+      "volatility": 0.2,
+      "put_premium_per_share": 2.769325259597611
+    },
+    {
+      "volatility": 0.25,
+      "put_premium_per_share": 4.311973800569234
+    },
+    {
+      "volatility": 0.3,
+      "put_premium_per_share": 5.946349278772722
+    }
+  ],
+  "hedge_ratio_sensitivity": [
+    {
+      "target_hedge_ratio": 0.0,
+      "actual_hedge_ratio": 0.0,
+      "contracts": 0,
+      "total_hedge_cost": 0.0,
+      "cvar_95_loss": 0.3780556484821473,
+      "mean_return": 0.07199125331897852
+    },
+    {
+      "target_hedge_ratio": 0.25,
+      "actual_hedge_ratio": 0.25,
+      "contracts": 25,
+      "total_hedge_cost": 10785.324468673796,
+      "cvar_95_loss": 0.3193270608302842,
+      "mean_return": 0.07003409097411431
+    },
+    {
+      "target_hedge_ratio": 0.5,
+      "actual_hedge_ratio": 0.5,
+      "contracts": 50,
+      "total_hedge_cost": 21570.648937347592,
+      "cvar_95_loss": 0.2605984731784212,
+      "mean_return": 0.06807692862925022
+    },
+    {
+      "target_hedge_ratio": 0.75,
+      "actual_hedge_ratio": 0.75,
+      "contracts": 75,
+      "total_hedge_cost": 32355.97340602139,
+      "cvar_95_loss": 0.20186988552655818,
+      "mean_return": 0.06611976628438603
+    },
+    {
+      "target_hedge_ratio": 1.0,
+      "actual_hedge_ratio": 1.0,
+      "contracts": 100,
+      "total_hedge_cost": 43141.297874695185,
+      "cvar_95_loss": 0.14314129787469515,
+      "mean_return": 0.0641626039395219
+    }
+  ],
+  "holdout_comparison": {
+    "seed": 20270102,
+    "unhedged": {
+      "mean_return": 0.07319171890768794,
+      "volatility": 0.2722834157541796,
+      "var_95_loss": 0.3083179844932501,
+      "cvar_95_loss": 0.37523919789571286,
+      "probability_of_loss": 0.43656,
+      "worst_return": -0.6630293927714352,
+      "best_return": 2.1992463250534526
+    },
+    "hedged": {
+      "mean_return": 0.06895480816118066,
+      "volatility": 0.2507549083445815,
+      "var_95_loss": 0.22572964118397265,
+      "cvar_95_loss": 0.259190247885204,
+      "probability_of_loss": 0.47052,
+      "worst_return": -0.40308534532306517,
+      "best_return": 2.1776756761161047
+    }
+  },
+  "simulation": {
+    "paths": 50000,
+    "seed": 20270101
+  },
+  "disclaimer": "Research simulation only. Assumes European exercise, continuous GBM, constant volatility and frictionless underlying exposure apart from stated option costs. Not a trading instruction."
+}

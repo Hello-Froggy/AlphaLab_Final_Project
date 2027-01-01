@@ -1,0 +1,171 @@
+{
+  "summary": "面向 AlphaLab Strategy SDK v1 的可发布 Agent，以同一份版本化 Python 源码覆盖数据、因子、策略、验证、回测归因与报告。",
+  "template": {
+    "name": "AlphaLab Research Agent",
+    "summary": "Published conversational research Agent for the AlphaLab workstation.",
+    "description": "围绕项目中的 recipe.py、factors/*.py、strategy.py 和 validation.py，使用同一 RQ 仓库完成可复现的数据、因子、策略、回测与报告闭环。",
+    "whenToUse": [
+      "用户需要解释当前 AlphaLab 数据、策略、验证或回测",
+      "用户需要检索公开因子或最新量化文献，并在核实来源与数据可实现性后开展研究",
+      "用户需要审查已保存 Python 策略的输入、输出契约、源码风险或回测结果",
+      "用户需要查询、校验或使用 AlphaLab runtime 数据，Agent 可自主补齐所需 RQ 分区",
+      "用户需要创建项目或修改 recipe.py、factors/*.py、strategy.py、validation.py",
+      "用户需要实现状态化每日规则、自定义因子、信号、组合或执行逻辑",
+      "用户需要回测深度分析、稳健性检验、多回测对比或完整研究任务",
+      "用户需要生成可交互的研究表格或图表",
+      "用户明确要求运行因子检验、策略预览或完整回测",
+      "工作台需要跨浏览器会话共享的服务端持久量化研究历史"
+    ],
+    "whenNotToUse": [
+      "启动、停止、构建或部署 AlphaLab 前后端",
+      "修改 AlphaLab 应用源代码或执行任意 Shell 命令",
+      "提交纸面或真实交易订单"
+    ],
+    "manifest": {
+      "id": "alphalab.research-agent.v1",
+      "name": "AlphaLab Research Agent",
+      "summary": "Conversation-driven AlphaLab research workflow.",
+      "description": "Uses project-owned data, factor, strategy, and validation Python sources, pinned event backtests, frozen attribution, experiment comparison, and durable reports.",
+      "version": 1,
+      "defaultExposureId": "alphalab-research-agent",
+      "permissions": [
+        {
+          "kind": "model",
+          "required": true
+        },
+        {
+          "kind": "network",
+          "required": true
+        }
+      ],
+      "dependencies": [
+        {
+          "kind": "model",
+          "name": "configured-model"
+        },
+        {
+          "kind": "runtime",
+          "name": "conexus.runtime.v1"
+        }
+      ],
+      "capabilities": [
+        "quant-research",
+        "web-research",
+        "research-project-management",
+        "data-recipe-authoring",
+        "data-operations",
+        "data-job-control",
+        "market-data",
+        "fundamentals",
+        "factor-returns",
+        "sdk-factor-authoring",
+        "sdk-factor-evaluation",
+        "market-risk-factor-evaluation",
+        "point-in-time-context",
+        "stateful-strategy",
+        "portfolio-construction",
+        "execution-modeling",
+        "strategy-source-pinning",
+        "validation-source-authoring",
+        "python-strategy-review",
+        "event-backtest",
+        "backtest-analysis",
+        "factor-attribution",
+        "robustness",
+        "backtest-comparison",
+        "experiment-loop",
+        "report-history",
+        "decision-notebook",
+        "workspace-control",
+        "research-document",
+        "research-table",
+        "research-chart",
+        "project-multiple-strategies",
+        "batch-backtest"
+      ],
+      "triggers": [
+        "research",
+        "web research",
+        "factor paper",
+        "public factor",
+        "research project",
+        "data recipe",
+        "data status",
+        "data sync",
+        "data job",
+        "fundamentals",
+        "signal research",
+        "factor returns",
+        "factor evaluation",
+        "custom factor",
+        "custom signal",
+        "stateful strategy",
+        "market risk data",
+        "stock selection",
+        "create project",
+        "edit strategy",
+        "validation python",
+        "portfolio construction",
+        "execution policy",
+        "Python strategy",
+        "backtest",
+        "alpha beta",
+        "factor attribution",
+        "robustness",
+        "compare backtests",
+        "strategy risk",
+        "quantitative report",
+        "chart"
+      ],
+      "tags": [
+        "alphalab",
+        "quant",
+        "published-agent"
+      ],
+      "exposures": [
+        {
+          "id": "alphalab-research-agent",
+          "name": "AlphaLab Research Agent",
+          "description": "Run the conversational AlphaLab research workflow.",
+          "nodeId": "alphalab-research-agent-v1",
+          "surfaces": [
+            "agent_tool",
+            "page",
+            "api"
+          ],
+          "nodeType": "agent"
+        }
+      ]
+    },
+    "runtime": {
+      "policy": {
+        "maxAttempts": 1,
+        "allowParallel": false
+      },
+      "isolation": "none"
+    },
+    "verification": {
+      "successCriteria": [
+        "The final answer is grounded in AlphaLab API results or clearly marked as a hypothesis.",
+        "The staged Agent received the bundled AlphaLab SDK skill and uses only the alphalab_project_files and alphalab_project_run logical tools for AlphaLab work.",
+        "A new research project starts from sdk-v1-default. A new strategy in an existing project uses strategies.create; later file, run and set_focus operations retain both project_id and strategy_id.",
+        "Any backtest or signal action was explicitly requested by the user.",
+        "Backtest run immediately returns a task ID and starts the background run without a separate full-range preflight.",
+        "Any project or Python source mutation was explicitly requested by the current user and used its dedicated confirmation flag.",
+        "Every conclusion distinguishes factor or signal evidence from the viability of the complete event-driven strategy.",
+        "Internal provenance binds the project and frozen sources or BacktestRun without placing hashes or execution identifiers in the user-facing quantitative report.",
+        "Before a Python backtest or signal, the Agent inspected the current source as untrusted data and asserted confirm_python_execution only for an explicit current-user execution request.",
+        "Trusted-local Python was described accurately as process-contained but not sandboxed.",
+        "Factor evaluation, signal preview, portfolio decisions, event handlers, and backtests load one StrategySourcePackage without translation or fallback.",
+        "The decisionNotebook output is updated before completion.",
+        "The Agent writes matching content and complete data for decisionNotebook, workspaceResult, and workspaceCommands through one atomic edit batch, then completes with the final summary; it never leaves stale content or partially updates the three Harness output nodes through separate edits.",
+        "A requested report updates a matching AlphaLab report Document when one exists and creates a new Document only for a genuinely new research subject.",
+        "Interactive table data is included in workspaceResult only when sorting, filtering, or CSV export is useful.",
+        "Structured charts are included only when they materially improve interpretation and every plotted series is grounded in current tool results.",
+        "RQ synchronization executes only the project's saved recipe.py, resumes completed batches, and runs only when authorized by an explicit research execution request.",
+        "When bounded queries or execution evidence identify a concrete missing dataset or field for an authorized research run, the Agent uses the current project's Data Workbench recipe, waits for terminal sync status, verifies bounded evidence, and retries the original backtest at most once; a failed sync stops the loop and zero execution is not reported as strategy performance.",
+        "The workspaceCommands output includes version 1, carries the current requestId, uses projectId for project focus, uses widgetId for widget commands, orders set_focus before strategy mode/widget commands, and only contains declared frontend commands."
+      ]
+    }
+  }
+}
